@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="muscle_chest" model="workout.muscle.group">
+        <field name="name">Chest</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="muscle_back" model="workout.muscle.group">
+        <field name="name">Back</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="muscle_shoulders" model="workout.muscle.group">
+        <field name="name">Shoulders</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="muscle_biceps" model="workout.muscle.group">
+        <field name="name">Biceps</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="muscle_triceps" model="workout.muscle.group">
+        <field name="name">Triceps</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="muscle_forearms" model="workout.muscle.group">
+        <field name="name">Forearms</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="muscle_quads" model="workout.muscle.group">
+        <field name="name">Quadriceps</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="muscle_hamstrings" model="workout.muscle.group">
+        <field name="name">Hamstrings</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="muscle_glutes" model="workout.muscle.group">
+        <field name="name">Glutes</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="muscle_calves" model="workout.muscle.group">
+        <field name="name">Calves</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="muscle_core" model="workout.muscle.group">
+        <field name="name">Core / Abs</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="muscle_full_body" model="workout.muscle.group">
+        <field name="name">Full Body</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="muscle_cardio" model="workout.muscle.group">
+        <field name="name">Cardio / Conditioning</field>
+        <field name="sequence">130</field>
+    </record>
+</odoo>

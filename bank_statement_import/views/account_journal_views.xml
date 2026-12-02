@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Bank statement import settings on the journal form -->
+        <record id="view_account_journal_statement_import_inherit" model="ir.ui.view">
+            <field name="name">account.journal.statement.import.inherit</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.view_account_journal_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Bank Statement Import" name="statement_import"
+                          invisible="type != 'bank'">
+                        <group>
+                            <group>
+                                <field name="bank_statement_parser"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

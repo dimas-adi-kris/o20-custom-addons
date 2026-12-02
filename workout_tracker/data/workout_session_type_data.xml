@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="session_type_push" model="workout.session.type">
+        <field name="name">Push</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="session_type_pull" model="workout.session.type">
+        <field name="name">Pull</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="session_type_legs" model="workout.session.type">
+        <field name="name">Legs</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="session_type_upper_body" model="workout.session.type">
+        <field name="name">Upper Body</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="session_type_lower_body" model="workout.session.type">
+        <field name="name">Lower Body</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="session_type_full_body" model="workout.session.type">
+        <field name="name">Full Body</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="session_type_cardio" model="workout.session.type">
+        <field name="name">Cardio</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="session_type_mobility_recovery" model="workout.session.type">
+        <field name="name">Mobility / Recovery</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="session_type_other" model="workout.session.type">
+        <field name="name">Other</field>
+        <field name="sequence">90</field>
+    </record>
+</odoo>

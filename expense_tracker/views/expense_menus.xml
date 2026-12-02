@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_expense_root"
+        name="Pengeluaran"
+        web_icon="expense_tracker,static/description/icon.png"
+        sequence="65">
+
+        <menuitem
+            id="menu_expense_record"
+            name="Transaksi"
+            action="action_expense_record"
+            sequence="10"/>
+
+        <menuitem
+            id="menu_expense_category"
+            name="Kategori"
+            action="action_expense_category"
+            sequence="20"/>
+    </menuitem>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_expense_category_user,Expense Category User,expense.category,base.group_user,crud,
+access_expense_category_admin,Expense Category Admin,expense.category,base.group_system,crud,
+access_expense_record_user,Expense Record User,expense.record,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_expense_record_admin,Expense Record Admin,expense.record,base.group_system,crud,

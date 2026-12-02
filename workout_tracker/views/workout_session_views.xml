@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="workout_session_view_list" model="ir.ui.view">
+        <field name="name">workout.session.list</field>
+        <field name="model">workout.session</field>
+        <field name="arch" type="xml">
+            <list string="Workout Sessions" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="session_type_id"/>
+                <field name="duration_minutes"/>
+                <field name="total_sets"/>
+                <field name="total_reps"/>
+                <field name="total_volume"/>
+                <field name="energy_level" widget="badge"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workout_session_view_form" model="ir.ui.view">
+        <field name="name">workout.session.form</field>
+        <field name="model">workout.session</field>
+        <field name="arch" type="xml">
+            <form string="Workout Session">
+                <header>
+                    <button name="action_start" string="Start Session" type="object" class="oe_highlight btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_finish" string="Finish Session" type="object" class="oe_highlight btn-success" invisible="state != 'in_progress'"/>
+                    <button name="action_duplicate_last_session" string="Duplicate Last Session" type="object" class="btn-secondary"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group name="session_main">
+                            <field name="session_type_id" options="{'no_create_edit': True}"/>
+                            <field name="date"/>
+                            <field name="user_id" groups="workout_tracker.group_workout_manager"/>
+                        </group>
+                        <group name="session_timing">
+                            <field name="energy_level"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="duration_minutes"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sets" name="sets">
+                            <field name="set_ids">
+                                <list editable="bottom" string="Sets">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="exercise_id"/>
+                                    <field name="exercise_type" column_invisible="True"/>
+                                    <field name="set_type"/>
+                                    <field name="weight" invisible="exercise_type in ('cardio', 'mobility')"/>
+                                    <field name="reps" invisible="exercise_type in ('cardio', 'mobility')"/>
+                                    <field name="rpe" invisible="exercise_type in ('cardio', 'mobility')"/>
+                                    <field name="rest_seconds" invisible="exercise_type in ('cardio', 'mobility')" optional="show"/>
+                                    <field name="distance_km" invisible="exercise_type != 'cardio'"/>
+                                    <field name="duration_minutes" invisible="exercise_type != 'cardio'"/>
+                                    <field name="pace_min_per_km" invisible="exercise_type != 'cardio'"/>
+                                    <field name="avg_heart_rate" invisible="exercise_type != 'cardio'" optional="hide"/>
+                                    <field name="calories" invisible="exercise_type != 'cardio'" optional="hide"/>
+                                    <field name="volume" invisible="exercise_type in ('cardio', 'mobility')"/>
+                                    <field name="estimated_1rm" invisible="exercise_type in ('cardio', 'mobility')"/>
+                                    <field name="is_pr" widget="badge" decoration-success="is_pr"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_sets"/>
+                                <field name="total_reps"/>
+                                <field name="total_volume"/>
+                                <field name="exercise_count"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Session reflections, feeling, adjustments..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="workout_session_view_kanban" model="ir.ui.view">
+        <field name="name">workout.session.kanban</field>
+        <field name="model">workout.session</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between mb-1">
+                            <field name="name" class="fw-bold fs-6"/>
+                            <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"/>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <span><field name="date"/></span>
+                            <span class="ms-2 badge text-bg-light"><field name="session_type_id"/></span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>Volume: <strong><field name="total_volume"/> kg</strong></span>
+                            <span>Sets: <strong><field name="total_sets"/></strong></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="workout_session_view_calendar" model="ir.ui.view">
+        <field name="name">workout.session.calendar</field>
+        <field name="model">workout.session</field>
+        <field name="arch" type="xml">
+            <calendar string="Workout Sessions" date_start="date" color="session_type_id" mode="month" event_limit="5">
+                <field name="name"/>
+                <field name="session_type_id"/>
+                <field name="total_volume"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="workout_session_view_graph" model="ir.ui.view">
+        <field name="name">workout.session.graph</field>
+        <field name="model">workout.session</field>
+        <field name="arch" type="xml">
+            <graph string="Volume Analysis" type="bar" sample="1">
+                <field name="date" interval="week"/>
+                <field name="total_volume" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="workout_session_view_pivot" model="ir.ui.view">
+        <field name="name">workout.session.pivot</field>
+        <field name="model">workout.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Sessions Pivot" sample="1">
+                <field name="session_type_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="total_volume" type="measure"/>
+                <field name="total_sets" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="workout_session_view_search" model="ir.ui.view">
+        <field name="name">workout.session.search</field>
+        <field name="model">workout.session</field>
+        <field name="arch" type="xml">
+            <search string="Search Sessions">
+                <field name="name"/>
+                <field name="session_type_id"/>
+                <field name="user_id"/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <separator/>
+                <filter string="Draft" name="state_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="In Progress" name="state_in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Done" name="state_done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Session Type" name="group_session_type" context="{'group_by': 'session_type_id'}"/>
+                    <filter string="Date: Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="workout_session_action" model="ir.actions.act_window">
+        <field name="name">Sessions</field>
+        <field name="res_model">workout.session</field>
+        <field name="view_mode">list,kanban,form,calendar,graph,pivot</field>
+        <field name="search_view_id" ref="workout_session_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record your first workout session!
+            </p>
+        </field>
+    </record>
+</odoo>

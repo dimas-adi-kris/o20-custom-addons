@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Workout Tracker',
+    'version': '20.0.1.0.0',
+    'summary': 'Personal workout tracking and strength progression system',
+    'category': 'Productivity',
+    'author': 'dimas',
+    'license': 'LGPL-3',
+    'application': True,
+    'installable': True,
+    'depends': [
+        'base',
+        'mail',
+    ],
+    'data': [
+        'security/workout_tracker_security.xml',
+        'security/ir.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/workout_muscle_group_data.xml',
+        'data/workout_equipment_data.xml',
+        'data/workout_session_type_data.xml',
+        'data/workout_exercise_data.xml',
+        'views/workout_muscle_group_views.xml',
+        'views/workout_equipment_views.xml',
+        'views/workout_session_type_views.xml',
+        'views/workout_exercise_views.xml',
+        'views/workout_session_views.xml',
+        'views/workout_set_views.xml',
+        'views/workout_body_metric_views.xml',
+        'views/workout_menus.xml',
+    ],
+}

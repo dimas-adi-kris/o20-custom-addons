@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="workout_body_metric_view_list" model="ir.ui.view">
+        <field name="name">workout.body.metric.list</field>
+        <field name="model">workout.body.metric</field>
+        <field name="arch" type="xml">
+            <list string="Body Metrics">
+                <field name="date"/>
+                <field name="weight_kg"/>
+                <field name="body_fat_pct"/>
+                <field name="waist_cm"/>
+                <field name="chest_cm"/>
+                <field name="arm_cm"/>
+                <field name="thigh_cm"/>
+                <field name="resting_hr"/>
+                <field name="user_id" groups="workout_tracker.group_workout_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workout_body_metric_view_form" model="ir.ui.view">
+        <field name="name">workout.body.metric.form</field>
+        <field name="model">workout.body.metric</field>
+        <field name="arch" type="xml">
+            <form string="Body Metric">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="date"/>
+                        <h1><field name="date"/></h1>
+                    </div>
+                    <group>
+                        <group name="primary_metrics" string="Weight &amp; Composition">
+                            <field name="weight_kg"/>
+                            <field name="body_fat_pct"/>
+                            <field name="resting_hr"/>
+                            <field name="user_id" groups="workout_tracker.group_workout_manager"/>
+                        </group>
+                        <group name="body_measurements" string="Circumference Measurements (cm)">
+                            <field name="waist_cm"/>
+                            <field name="chest_cm"/>
+                            <field name="arm_cm"/>
+                            <field name="thigh_cm"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Notes on weighing conditions, time of day, hydration, etc..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="workout_body_metric_view_graph" model="ir.ui.view">
+        <field name="name">workout.body.metric.graph</field>
+        <field name="model">workout.body.metric</field>
+        <field name="arch" type="xml">
+            <graph string="Weight Trend" type="line" sample="1">
+                <field name="date"/>
+                <field name="weight_kg" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="workout_body_metric_view_search" model="ir.ui.view">
+        <field name="name">workout.body.metric.search</field>
+        <field name="model">workout.body.metric</field>
+        <field name="arch" type="xml">
+            <search string="Search Body Metrics">
+                <field name="date"/>
+                <field name="user_id"/>
+                <group>
+                    <filter string="Date: Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="workout_body_metric_action" model="ir.actions.act_window">
+        <field name="name">Body Metrics</field>
+        <field name="res_model">workout.body.metric</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="search_view_id" ref="workout_body_metric_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Log your body weight and circumference measurements!
+            </p>
+        </field>
+    </record>
+</odoo>

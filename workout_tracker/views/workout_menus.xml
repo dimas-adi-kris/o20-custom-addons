@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_workout_root"
+        name="Workout"
+        web_icon="workout_tracker,static/description/icon.png"
+        sequence="60">
+
+        <menuitem
+            id="menu_workout_sessions"
+            name="Sessions"
+            action="workout_session_action"
+            sequence="10"/>
+
+        <menuitem
+            id="menu_workout_personal_records"
+            name="Personal Records"
+            action="workout_set_pr_action"
+            sequence="20"/>
+
+        <menuitem
+            id="menu_workout_body_metrics"
+            name="Body Metrics"
+            action="workout_body_metric_action"
+            sequence="30"/>
+
+        <menuitem
+            id="menu_workout_configuration"
+            name="Configuration"
+            groups="workout_tracker.group_workout_manager"
+            sequence="100">
+
+            <menuitem
+                id="menu_workout_exercise"
+                name="Exercises"
+                action="workout_exercise_action"
+                sequence="10"/>
+
+            <menuitem
+                id="menu_workout_muscle_group"
+                name="Muscle Groups"
+                action="workout_muscle_group_action"
+                sequence="20"/>
+
+            <menuitem
+                id="menu_workout_equipment"
+                name="Equipment"
+                action="workout_equipment_action"
+                sequence="30"/>
+
+            <menuitem
+                id="menu_workout_session_type"
+                name="Session Types"
+                action="workout_session_type_action"
+                sequence="40"/>
+        </menuitem>
+    </menuitem>
+</odoo>

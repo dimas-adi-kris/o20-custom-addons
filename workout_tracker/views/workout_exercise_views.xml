@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="workout_exercise_view_list" model="ir.ui.view">
+        <field name="name">workout.exercise.list</field>
+        <field name="model">workout.exercise</field>
+        <field name="arch" type="xml">
+            <list string="Exercises">
+                <field name="name"/>
+                <field name="exercise_type" widget="badge" decoration-info="exercise_type == 'strength'" decoration-success="exercise_type == 'bodyweight'" decoration-warning="exercise_type == 'cardio'" decoration-danger="exercise_type == 'mobility'"/>
+                <field name="primary_muscle_id"/>
+                <field name="equipment_id"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workout_exercise_view_form" model="ir.ui.view">
+        <field name="name">workout.exercise.form</field>
+        <field name="model">workout.exercise</field>
+        <field name="arch" type="xml">
+            <form string="Exercise">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Barbell Bench Press"/></h1>
+                    </div>
+                    <group>
+                        <group name="exercise_details">
+                            <field name="exercise_type" widget="radio" options="{'horizontal': true}"/>
+                            <field name="primary_muscle_id"/>
+                            <field name="secondary_muscle_ids" widget="many2many_tags" options="{'color_field': 'id'}"/>
+                        </group>
+                        <group name="equipment_details">
+                            <field name="equipment_id"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Technique &amp; Description" name="description">
+                            <field name="description" placeholder="Notes on proper technique, form cues, setup..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="workout_exercise_view_kanban" model="ir.ui.view">
+        <field name="name">workout.exercise.kanban</field>
+        <field name="model">workout.exercise</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="primary_muscle_id" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center mb-2">
+                            <field name="image" widget="image" class="oe_avatar me-2" style="max-width: 48px; max-height: 48px;"/>
+                            <div>
+                                <field name="name" class="fw-bold fs-6"/>
+                                <div>
+                                    <field name="exercise_type" widget="badge" decoration-info="exercise_type == 'strength'" decoration-success="exercise_type == 'bodyweight'" decoration-warning="exercise_type == 'cardio'" decoration-danger="exercise_type == 'mobility'"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-muted small">
+                            <span invisible="not equipment_id">Equipment: <field name="equipment_id"/></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="workout_exercise_view_search" model="ir.ui.view">
+        <field name="name">workout.exercise.search</field>
+        <field name="model">workout.exercise</field>
+        <field name="arch" type="xml">
+            <search string="Search Exercises">
+                <field name="name"/>
+                <field name="primary_muscle_id"/>
+                <field name="equipment_id"/>
+                <separator/>
+                <filter string="Strength" name="filter_strength" domain="[('exercise_type', '=', 'strength')]"/>
+                <filter string="Bodyweight" name="filter_bodyweight" domain="[('exercise_type', '=', 'bodyweight')]"/>
+                <filter string="Cardio" name="filter_cardio" domain="[('exercise_type', '=', 'cardio')]"/>
+                <filter string="Mobility" name="filter_mobility" domain="[('exercise_type', '=', 'mobility')]"/>
+                <separator/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Primary Muscle Group" name="group_primary_muscle" context="{'group_by': 'primary_muscle_id'}"/>
+                    <filter string="Exercise Type" name="group_exercise_type" context="{'group_by': 'exercise_type'}"/>
+                    <filter string="Equipment" name="group_equipment" context="{'group_by': 'equipment_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="workout_exercise_action" model="ir.actions.act_window">
+        <field name="name">Exercises</field>
+        <field name="res_model">workout.exercise</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="workout_exercise_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add an exercise to track your progress!
+            </p>
+        </field>
+    </record>
+</odoo>

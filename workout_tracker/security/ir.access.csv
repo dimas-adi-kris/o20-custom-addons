@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_workout_muscle_group_user,Workout Muscle Group User,workout.muscle.group,workout_tracker.group_workout_user,r,
+access_workout_muscle_group_manager,Workout Muscle Group Manager,workout.muscle.group,workout_tracker.group_workout_manager,crud,
+access_workout_equipment_user,Workout Equipment User,workout.equipment,workout_tracker.group_workout_user,r,
+access_workout_equipment_manager,Workout Equipment Manager,workout.equipment,workout_tracker.group_workout_manager,crud,
+access_workout_session_type_user,Workout Session Type User,workout.session.type,workout_tracker.group_workout_user,r,
+access_workout_session_type_manager,Workout Session Type Manager,workout.session.type,workout_tracker.group_workout_manager,crud,
+access_workout_exercise_user,Workout Exercise User,workout.exercise,workout_tracker.group_workout_user,r,
+access_workout_exercise_manager,Workout Exercise Manager,workout.exercise,workout_tracker.group_workout_manager,crud,
+access_workout_session_user,Workout Session User,workout.session,workout_tracker.group_workout_user,crud,"[('user_id', '=', user.id)]"
+access_workout_session_manager,Workout Session Manager,workout.session,workout_tracker.group_workout_manager,crud,
+access_workout_set_user,Workout Set User,workout.set,workout_tracker.group_workout_user,crud,"[('session_id.user_id', '=', user.id)]"
+access_workout_set_manager,Workout Set Manager,workout.set,workout_tracker.group_workout_manager,crud,
+access_workout_body_metric_user,Workout Body Metric User,workout.body.metric,workout_tracker.group_workout_user,crud,"[('user_id', '=', user.id)]"
+access_workout_body_metric_manager,Workout Body Metric Manager,workout.body.metric,workout_tracker.group_workout_manager,crud,

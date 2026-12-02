@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_auth_gateway_root"
+        name="Auth Gateway"
+        web_icon="auth_gateway,static/description/icon.png"
+        sequence="70">
+
+        <menuitem
+            id="menu_auth_gateway_qr"
+            name="Scan QR Connect"
+            action="action_auth_gateway_qr"
+            sequence="10"/>
+
+        <menuitem
+            id="menu_auth_gateway_devices"
+            name="Connected Devices"
+            action="action_auth_gateway_device"
+            sequence="20"/>
+    </menuitem>
+</odoo>

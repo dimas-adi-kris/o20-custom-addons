@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="workout_set_view_list" model="ir.ui.view">
+        <field name="name">workout.set.list</field>
+        <field name="model">workout.set</field>
+        <field name="arch" type="xml">
+            <list string="Sets" editable="bottom">
+                <field name="session_date"/>
+                <field name="session_id"/>
+                <field name="sequence" widget="handle"/>
+                <field name="exercise_id"/>
+                <field name="exercise_type" column_invisible="True"/>
+                <field name="set_type"/>
+                <field name="weight" invisible="exercise_type in ('cardio', 'mobility')"/>
+                <field name="reps" invisible="exercise_type in ('cardio', 'mobility')"/>
+                <field name="rpe" invisible="exercise_type in ('cardio', 'mobility')"/>
+                <field name="volume" invisible="exercise_type in ('cardio', 'mobility')"/>
+                <field name="estimated_1rm" invisible="exercise_type in ('cardio', 'mobility')"/>
+                <field name="distance_km" invisible="exercise_type != 'cardio'"/>
+                <field name="duration_minutes" invisible="exercise_type != 'cardio'"/>
+                <field name="pace_min_per_km" invisible="exercise_type != 'cardio'"/>
+                <field name="is_pr" widget="badge" decoration-success="is_pr"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workout_set_view_form" model="ir.ui.view">
+        <field name="name">workout.set.form</field>
+        <field name="model">workout.set</field>
+        <field name="arch" type="xml">
+            <form string="Set Details">
+                <sheet>
+                    <group>
+                        <group name="header_details">
+                            <field name="session_id"/>
+                            <field name="session_date"/>
+                            <field name="exercise_id"/>
+                            <field name="exercise_type"/>
+                            <field name="set_type"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group name="pr_details">
+                            <field name="is_pr" widget="boolean_toggle"/>
+                            <field name="user_id" groups="workout_tracker.group_workout_manager"/>
+                        </group>
+                    </group>
+                    <group name="strength_details" string="Strength / Bodyweight Metrics" invisible="exercise_type in ('cardio', 'mobility')">
+                        <group>
+                            <field name="weight"/>
+                            <field name="reps"/>
+                            <field name="rpe"/>
+                            <field name="rest_seconds"/>
+                        </group>
+                        <group>
+                            <field name="volume"/>
+                            <field name="estimated_1rm"/>
+                        </group>
+                    </group>
+                    <group name="cardio_details" string="Cardio Metrics" invisible="exercise_type != 'cardio'">
+                        <group>
+                            <field name="distance_km"/>
+                            <field name="duration_minutes"/>
+                            <field name="pace_min_per_km"/>
+                        </group>
+                        <group>
+                            <field name="avg_heart_rate"/>
+                            <field name="max_heart_rate"/>
+                            <field name="calories"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="workout_set_view_graph_pr" model="ir.ui.view">
+        <field name="name">workout.set.graph.pr</field>
+        <field name="model">workout.set</field>
+        <field name="arch" type="xml">
+            <graph string="1RM Progression" type="line" sample="1">
+                <field name="session_date"/>
+                <field name="exercise_id"/>
+                <field name="estimated_1rm" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="workout_set_view_search" model="ir.ui.view">
+        <field name="name">workout.set.search</field>
+        <field name="model">workout.set</field>
+        <field name="arch" type="xml">
+            <search string="Search Sets">
+                <field name="exercise_id"/>
+                <field name="session_id"/>
+                <field name="user_id"/>
+                <separator/>
+                <filter string="Personal Records" name="personal_records" domain="[('is_pr', '=', True)]"/>
+                <separator/>
+                <filter string="Strength &amp; Bodyweight" name="filter_strength" domain="[('exercise_type', 'in', ('strength', 'bodyweight'))]"/>
+                <filter string="Cardio" name="filter_cardio" domain="[('exercise_type', '=', 'cardio')]"/>
+                <group>
+                    <filter string="Exercise" name="group_exercise" context="{'group_by': 'exercise_id'}"/>
+                    <filter string="Session" name="group_session" context="{'group_by': 'session_id'}"/>
+                    <filter string="Date: Month" name="group_month" context="{'group_by': 'session_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action specifically for Personal Records submenu -->
+    <record id="workout_set_pr_action" model="ir.actions.act_window">
+        <field name="name">Personal Records</field>
+        <field name="res_model">workout.set</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="search_view_id" ref="workout_set_view_search"/>
+        <field name="domain">[('is_pr', '=', True)]</field>
+        <field name="context">{'search_default_personal_records': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No personal records logged yet. Go crush your workouts!
+            </p>
+        </field>
+    </record>
+</odoo>

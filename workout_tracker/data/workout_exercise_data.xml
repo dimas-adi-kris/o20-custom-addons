@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="exercise_barbell_bench_press" model="workout.exercise">
+        <field name="name">Barbell Bench Press</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_chest"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_triceps'), ref('muscle_shoulders')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_incline_dumbbell_press" model="workout.exercise">
+        <field name="name">Incline Dumbbell Press</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_chest"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_shoulders'), ref('muscle_triceps')])]"/>
+        <field name="equipment_id" ref="equipment_dumbbell"/>
+    </record>
+    <record id="exercise_cable_chest_fly" model="workout.exercise">
+        <field name="name">Cable Chest Fly</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_chest"/>
+        <field name="equipment_id" ref="equipment_cable"/>
+    </record>
+    <record id="exercise_push_up" model="workout.exercise">
+        <field name="name">Push-up</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_chest"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_triceps'), ref('muscle_shoulders'), ref('muscle_core')])]"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_overhead_press" model="workout.exercise">
+        <field name="name">Overhead Press</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_shoulders"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_triceps'), ref('muscle_core')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_dumbbell_lateral_raise" model="workout.exercise">
+        <field name="name">Dumbbell Lateral Raise</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_shoulders"/>
+        <field name="equipment_id" ref="equipment_dumbbell"/>
+    </record>
+    <record id="exercise_face_pull" model="workout.exercise">
+        <field name="name">Face Pull</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_shoulders"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_back')])]"/>
+        <field name="equipment_id" ref="equipment_cable"/>
+    </record>
+    <record id="exercise_conventional_deadlift" model="workout.exercise">
+        <field name="name">Conventional Deadlift</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_back"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_hamstrings'), ref('muscle_glutes'), ref('muscle_forearms')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_barbell_row" model="workout.exercise">
+        <field name="name">Barbell Row</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_back"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_biceps')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_lat_pulldown" model="workout.exercise">
+        <field name="name">Lat Pulldown</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_back"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_biceps')])]"/>
+        <field name="equipment_id" ref="equipment_cable"/>
+    </record>
+    <record id="exercise_seated_cable_row" model="workout.exercise">
+        <field name="name">Seated Cable Row</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_back"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_biceps')])]"/>
+        <field name="equipment_id" ref="equipment_cable"/>
+    </record>
+    <record id="exercise_pull_up" model="workout.exercise">
+        <field name="name">Pull-up</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_back"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_biceps'), ref('muscle_forearms')])]"/>
+        <field name="equipment_id" ref="equipment_pullup_bar"/>
+    </record>
+    <record id="exercise_barbell_curl" model="workout.exercise">
+        <field name="name">Barbell Curl</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_biceps"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_forearms')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_dumbbell_hammer_curl" model="workout.exercise">
+        <field name="name">Dumbbell Hammer Curl</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_biceps"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_forearms')])]"/>
+        <field name="equipment_id" ref="equipment_dumbbell"/>
+    </record>
+    <record id="exercise_triceps_pushdown" model="workout.exercise">
+        <field name="name">Triceps Pushdown</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_triceps"/>
+        <field name="equipment_id" ref="equipment_cable"/>
+    </record>
+    <record id="exercise_skull_crusher" model="workout.exercise">
+        <field name="name">Skull Crusher</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_triceps"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_dips" model="workout.exercise">
+        <field name="name">Dips</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_triceps"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_chest'), ref('muscle_shoulders')])]"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_barbell_back_squat" model="workout.exercise">
+        <field name="name">Barbell Back Squat</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_quads"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes'), ref('muscle_hamstrings'), ref('muscle_core')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_barbell_front_squat" model="workout.exercise">
+        <field name="name">Barbell Front Squat</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_quads"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes'), ref('muscle_core')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_leg_press" model="workout.exercise">
+        <field name="name">Leg Press</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_quads"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes')])]"/>
+        <field name="equipment_id" ref="equipment_machine"/>
+    </record>
+    <record id="exercise_leg_extension" model="workout.exercise">
+        <field name="name">Leg Extension</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_quads"/>
+        <field name="equipment_id" ref="equipment_machine"/>
+    </record>
+    <record id="exercise_walking_lunge" model="workout.exercise">
+        <field name="name">Walking Lunge</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_quads"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes'), ref('muscle_hamstrings')])]"/>
+        <field name="equipment_id" ref="equipment_dumbbell"/>
+    </record>
+    <record id="exercise_bulgarian_split_squat" model="workout.exercise">
+        <field name="name">Bulgarian Split Squat</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_quads"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes')])]"/>
+        <field name="equipment_id" ref="equipment_dumbbell"/>
+    </record>
+    <record id="exercise_romanian_deadlift" model="workout.exercise">
+        <field name="name">Romanian Deadlift</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_hamstrings"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes'), ref('muscle_back')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_leg_curl" model="workout.exercise">
+        <field name="name">Leg Curl</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_hamstrings"/>
+        <field name="equipment_id" ref="equipment_machine"/>
+    </record>
+    <record id="exercise_hip_thrust" model="workout.exercise">
+        <field name="name">Hip Thrust</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_glutes"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_hamstrings')])]"/>
+        <field name="equipment_id" ref="equipment_barbell"/>
+    </record>
+    <record id="exercise_standing_calf_raise" model="workout.exercise">
+        <field name="name">Standing Calf Raise</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_calves"/>
+        <field name="equipment_id" ref="equipment_machine"/>
+    </record>
+    <record id="exercise_plank" model="workout.exercise">
+        <field name="name">Plank</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_core"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_shoulders')])]"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_hanging_leg_raise" model="workout.exercise">
+        <field name="name">Hanging Leg Raise</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_core"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_forearms')])]"/>
+        <field name="equipment_id" ref="equipment_pullup_bar"/>
+    </record>
+    <record id="exercise_crunch" model="workout.exercise">
+        <field name="name">Crunch</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_core"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_russian_twist" model="workout.exercise">
+        <field name="name">Russian Twist</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_core"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_kettlebell_swing" model="workout.exercise">
+        <field name="name">Kettlebell Swing</field>
+        <field name="exercise_type">strength</field>
+        <field name="primary_muscle_id" ref="muscle_glutes"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_hamstrings'), ref('muscle_core')])]"/>
+        <field name="equipment_id" ref="equipment_kettlebell"/>
+    </record>
+    <record id="exercise_burpee" model="workout.exercise">
+        <field name="name">Burpee</field>
+        <field name="exercise_type">bodyweight</field>
+        <field name="primary_muscle_id" ref="muscle_full_body"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_chest'), ref('muscle_quads'), ref('muscle_core')])]"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_running_outdoor" model="workout.exercise">
+        <field name="name">Running (Outdoor)</field>
+        <field name="exercise_type">cardio</field>
+        <field name="primary_muscle_id" ref="muscle_cardio"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_quads'), ref('muscle_calves')])]"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_treadmill_run" model="workout.exercise">
+        <field name="name">Treadmill Run</field>
+        <field name="exercise_type">cardio</field>
+        <field name="primary_muscle_id" ref="muscle_cardio"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_quads'), ref('muscle_calves')])]"/>
+        <field name="equipment_id" ref="equipment_treadmill"/>
+    </record>
+    <record id="exercise_walking" model="workout.exercise">
+        <field name="name">Walking</field>
+        <field name="exercise_type">cardio</field>
+        <field name="primary_muscle_id" ref="muscle_cardio"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_calves')])]"/>
+        <field name="equipment_id" ref="equipment_none"/>
+    </record>
+    <record id="exercise_cycling" model="workout.exercise">
+        <field name="name">Cycling</field>
+        <field name="exercise_type">cardio</field>
+        <field name="primary_muscle_id" ref="muscle_cardio"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_quads'), ref('muscle_calves')])]"/>
+        <field name="equipment_id" ref="equipment_bike"/>
+    </record>
+    <record id="exercise_rowing_machine" model="workout.exercise">
+        <field name="name">Rowing Machine</field>
+        <field name="exercise_type">cardio</field>
+        <field name="primary_muscle_id" ref="muscle_cardio"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_back'), ref('muscle_quads')])]"/>
+        <field name="equipment_id" ref="equipment_rower"/>
+    </record>
+    <record id="exercise_jump_rope" model="workout.exercise">
+        <field name="name">Jump Rope</field>
+        <field name="exercise_type">cardio</field>
+        <field name="primary_muscle_id" ref="muscle_cardio"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_calves')])]"/>
+        <field name="equipment_id" ref="equipment_jump_rope"/>
+    </record>
+    <record id="exercise_swimming" model="workout.exercise">
+        <field name="name">Swimming</field>
+        <field name="exercise_type">cardio</field>
+        <field name="primary_muscle_id" ref="muscle_cardio"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_back'), ref('muscle_shoulders')])]"/>
+        <field name="equipment_id" ref="equipment_pool"/>
+    </record>
+    <record id="exercise_cat_cow" model="workout.exercise">
+        <field name="name">Cat-Cow</field>
+        <field name="exercise_type">mobility</field>
+        <field name="primary_muscle_id" ref="muscle_core"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_back')])]"/>
+        <field name="equipment_id" ref="equipment_mat"/>
+    </record>
+    <record id="exercise_world_s_greatest_stretch" model="workout.exercise">
+        <field name="name">World's Greatest Stretch</field>
+        <field name="exercise_type">mobility</field>
+        <field name="primary_muscle_id" ref="muscle_full_body"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes'), ref('muscle_hamstrings')])]"/>
+        <field name="equipment_id" ref="equipment_mat"/>
+    </record>
+    <record id="exercise_hip_flexor_stretch" model="workout.exercise">
+        <field name="name">Hip Flexor Stretch</field>
+        <field name="exercise_type">mobility</field>
+        <field name="primary_muscle_id" ref="muscle_quads"/>
+        <field name="secondary_muscle_ids" eval="[Command.set([ref('muscle_glutes')])]"/>
+        <field name="equipment_id" ref="equipment_mat"/>
+    </record>
+    <record id="exercise_band_shoulder_dislocates" model="workout.exercise">
+        <field name="name">Band Shoulder Dislocates</field>
+        <field name="exercise_type">mobility</field>
+        <field name="primary_muscle_id" ref="muscle_shoulders"/>
+        <field name="equipment_id" ref="equipment_band"/>
+    </record>
+    <record id="exercise_foam_rolling" model="workout.exercise">
+        <field name="name">Foam Rolling</field>
+        <field name="exercise_type">mobility</field>
+        <field name="primary_muscle_id" ref="muscle_full_body"/>
+        <field name="equipment_id" ref="equipment_mat"/>
+    </record>
+</odoo>

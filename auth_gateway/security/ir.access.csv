@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_auth_gateway_device_user,Auth Gateway Device User,auth.gateway.device,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_auth_gateway_device_admin,Auth Gateway Device Admin,auth.gateway.device,base.group_system,crud,
+access_auth_gateway_token_user,Auth Gateway Token User,auth.gateway.token,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_auth_gateway_token_admin,Auth Gateway Token Admin,auth.gateway.token,base.group_system,crud,
+access_auth_gateway_qr_wizard_user,Auth Gateway QR Wizard User,auth.gateway.qr.wizard,base.group_user,crud,

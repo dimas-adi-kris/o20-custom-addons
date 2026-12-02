@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="equipment_barbell" model="workout.equipment">
+        <field name="name">Barbell</field>
+    </record>
+    <record id="equipment_dumbbell" model="workout.equipment">
+        <field name="name">Dumbbell</field>
+    </record>
+    <record id="equipment_machine" model="workout.equipment">
+        <field name="name">Machine</field>
+    </record>
+    <record id="equipment_cable" model="workout.equipment">
+        <field name="name">Cable</field>
+    </record>
+    <record id="equipment_none" model="workout.equipment">
+        <field name="name">Bodyweight / None</field>
+    </record>
+    <record id="equipment_kettlebell" model="workout.equipment">
+        <field name="name">Kettlebell</field>
+    </record>
+    <record id="equipment_band" model="workout.equipment">
+        <field name="name">Resistance Band</field>
+    </record>
+    <record id="equipment_pullup_bar" model="workout.equipment">
+        <field name="name">Pull-up Bar</field>
+    </record>
+    <record id="equipment_treadmill" model="workout.equipment">
+        <field name="name">Treadmill</field>
+    </record>
+    <record id="equipment_bike" model="workout.equipment">
+        <field name="name">Bicycle / Stationary Bike</field>
+    </record>
+    <record id="equipment_rower" model="workout.equipment">
+        <field name="name">Rowing Machine</field>
+    </record>
+    <record id="equipment_jump_rope" model="workout.equipment">
+        <field name="name">Jump Rope</field>
+    </record>
+    <record id="equipment_pool" model="workout.equipment">
+        <field name="name">Pool</field>
+    </record>
+    <record id="equipment_mat" model="workout.equipment">
+        <field name="name">Foam Roller / Mat</field>
+    </record>
+</odoo>

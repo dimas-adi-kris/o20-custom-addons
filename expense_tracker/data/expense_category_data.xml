@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cat_food" model="expense.category">
+        <field name="name">Makanan &amp; Minuman</field>
+        <field name="color">1</field>
+        <field name="icon">utensils</field>
+    </record>
+    <record id="cat_transport" model="expense.category">
+        <field name="name">Transportasi</field>
+        <field name="color">2</field>
+        <field name="icon">car</field>
+    </record>
+    <record id="cat_shopping" model="expense.category">
+        <field name="name">Belanja &amp; Kebutuhan</field>
+        <field name="color">3</field>
+        <field name="icon">shopping-cart</field>
+    </record>
+    <record id="cat_bills" model="expense.category">
+        <field name="name">Tagihan &amp; Utilitas</field>
+        <field name="color">4</field>
+        <field name="icon">file-invoice-dollar</field>
+    </record>
+    <record id="cat_entertainment" model="expense.category">
+        <field name="name">Hiburan &amp; Rekreasi</field>
+        <field name="color">5</field>
+        <field name="icon">gamepad</field>
+    </record>
+    <record id="cat_health" model="expense.category">
+        <field name="name">Kesehatan &amp; Kebugaran</field>
+        <field name="color">6</field>
+        <field name="icon">heartbeat</field>
+    </record>
+    <record id="cat_education" model="expense.category">
+        <field name="name">Pendidikan &amp; Kursus</field>
+        <field name="color">7</field>
+        <field name="icon">graduation-cap</field>
+    </record>
+    <record id="cat_other" model="expense.category">
+        <field name="name">Lain-lain</field>
+        <field name="color">8</field>
+        <field name="icon">ellipsis-h</field>
+    </record>
+</odoo>

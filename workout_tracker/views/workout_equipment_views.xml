@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="workout_equipment_view_list" model="ir.ui.view">
+        <field name="name">workout.equipment.list</field>
+        <field name="model">workout.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Equipment">
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="workout_equipment_view_form" model="ir.ui.view">
+        <field name="name">workout.equipment.form</field>
+        <field name="model">workout.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Equipment">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Barbell"/></h1>
+                    </div>
+                    <group>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="workout_equipment_view_search" model="ir.ui.view">
+        <field name="name">workout.equipment.search</field>
+        <field name="model">workout.equipment</field>
+        <field name="arch" type="xml">
+            <search string="Search Equipment">
+                <field name="name"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="workout_equipment_action" model="ir.actions.act_window">
+        <field name="name">Equipment</field>
+        <field name="res_model">workout.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="workout_equipment_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add equipment to your gym inventory!
+            </p>
+        </field>
+    </record>
+</odoo>
