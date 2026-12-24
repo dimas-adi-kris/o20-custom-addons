@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_screen_time_app_user,Screen Time App User,screen.time.app,base.group_user,crud,
+access_screen_time_app_admin,Screen Time App Admin,screen.time.app,base.group_system,crud,
+access_screen_time_daily_user,Screen Time Daily User,screen.time.daily,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_screen_time_daily_admin,Screen Time Daily Admin,screen.time.daily,base.group_system,crud,
+access_screen_time_daily_line_user,Screen Time Daily Line User,screen.time.daily.line,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_screen_time_daily_line_admin,Screen Time Daily Line Admin,screen.time.daily.line,base.group_system,crud,
+access_screen_time_goal_user,Screen Time Goal User,screen.time.goal,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_screen_time_goal_admin,Screen Time Goal Admin,screen.time.goal,base.group_system,crud,

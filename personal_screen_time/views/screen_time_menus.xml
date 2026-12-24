@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_screen_time_root"
+        name="Screen Time"
+        web_icon="personal_screen_time,static/description/icon.png"
+        sequence="68">
+
+        <menuitem
+            id="menu_screen_time_daily"
+            name="Ringkasan Harian"
+            action="action_screen_time_daily"
+            sequence="10"/>
+
+        <menuitem
+            id="menu_screen_time_daily_line"
+            name="Penggunaan Aplikasi"
+            action="action_screen_time_daily_line"
+            sequence="20"/>
+
+        <menuitem
+            id="menu_screen_time_config"
+            name="Konfigurasi"
+            sequence="100">
+
+            <menuitem
+                id="menu_screen_time_app"
+                name="Master Aplikasi"
+                action="action_screen_time_app"
+                sequence="10"/>
+
+            <menuitem
+                id="menu_screen_time_goal"
+                name="Target Harian"
+                action="action_screen_time_goal"
+                sequence="20"/>
+        </menuitem>
+    </menuitem>
+</odoo>

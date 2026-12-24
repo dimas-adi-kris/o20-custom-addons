@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_screen_time_daily_line_list" model="ir.ui.view">
+        <field name="name">screen.time.daily.line.list</field>
+        <field name="model">screen.time.daily.line</field>
+        <field name="arch" type="xml">
+            <list string="Penggunaan Per Aplikasi">
+                <field name="date"/>
+                <field name="app_id"/>
+                <field name="package_name" optional="hide"/>
+                <field name="category"/>
+                <field name="nature" widget="badge"
+                       decoration-success="nature == 'productive'"
+                       decoration-info="nature == 'neutral'"
+                       decoration-danger="nature == 'distraction'"/>
+                <field name="duration_display"/>
+                <field name="foreground_minutes" sum="Total Menit"/>
+                <field name="launch_count" sum="Total Dibuka"/>
+                <field name="daily_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_screen_time_daily_line_form" model="ir.ui.view">
+        <field name="name">screen.time.daily.line.form</field>
+        <field name="model">screen.time.daily.line</field>
+        <field name="arch" type="xml">
+            <form string="Rincian Penggunaan Aplikasi">
+                <sheet>
+                    <group>
+                        <group name="line_app">
+                            <field name="daily_id"/>
+                            <field name="date"/>
+                            <field name="app_id"/>
+                            <field name="package_name"/>
+                            <field name="app_name"/>
+                        </group>
+                        <group name="line_usage">
+                            <field name="category"/>
+                            <field name="nature" widget="badge"
+                                   decoration-success="nature == 'productive'"
+                                   decoration-info="nature == 'neutral'"
+                                   decoration-danger="nature == 'distraction'"/>
+                            <field name="duration_display"/>
+                            <field name="foreground_minutes"/>
+                            <field name="foreground_time_ms"/>
+                            <field name="launch_count"/>
+                            <field name="last_time_used_ms"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_screen_time_daily_line_search" model="ir.ui.view">
+        <field name="name">screen.time.daily.line.search</field>
+        <field name="model">screen.time.daily.line</field>
+        <field name="arch" type="xml">
+            <search string="Cari Penggunaan Aplikasi">
+                <field name="app_id"/>
+                <field name="app_name"/>
+                <field name="package_name"/>
+                <field name="category"/>
+                <filter string="Hari Ini" name="filter_today" domain="[('date', '=', 'today')]"/>
+                <filter string="7 Hari Terakhir" name="filter_last_7_days" domain="[('date', '&gt;=', 'today -7d')]"/>
+                <filter string="Bulan Ini" name="filter_this_month" domain="[('date', '&gt;=', '=1d'), ('date', '&lt;', '=1d +1m')]"/>
+                <filter string="Tanggal" name="filter_date" date="date"/>
+                <separator/>
+                <filter string="Produktif" name="filter_productive" domain="[('nature', '=', 'productive')]"/>
+                <filter string="Netral" name="filter_neutral" domain="[('nature', '=', 'neutral')]"/>
+                <filter string="Distraksi" name="filter_distraction" domain="[('nature', '=', 'distraction')]"/>
+                <group>
+                    <filter string="Aplikasi" name="group_app" context="{'group_by': 'app_id'}"/>
+                    <filter string="Kategori" name="group_category" context="{'group_by': 'category'}"/>
+                    <filter string="Sifat Karakter" name="group_nature" context="{'group_by': 'nature'}"/>
+                    <filter string="Hari" name="group_day" context="{'group_by': 'date:day'}"/>
+                    <filter string="Minggu" name="group_week" context="{'group_by': 'date:week'}"/>
+                    <filter string="Bulan" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_screen_time_daily_line_pivot" model="ir.ui.view">
+        <field name="name">screen.time.daily.line.pivot</field>
+        <field name="model">screen.time.daily.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisis Penggunaan Aplikasi" sample="1">
+                <field name="nature" type="row"/>
+                <field name="app_id" type="row"/>
+                <field name="date" interval="day" type="col"/>
+                <field name="foreground_minutes" type="measure"/>
+                <field name="launch_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_screen_time_daily_line_graph" model="ir.ui.view">
+        <field name="name">screen.time.daily.line.graph</field>
+        <field name="model">screen.time.daily.line</field>
+        <field name="arch" type="xml">
+            <graph string="Durasi Penggunaan Per Aplikasi" type="bar" sample="1">
+                <field name="app_id"/>
+                <field name="nature"/>
+                <field name="foreground_minutes" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_screen_time_daily_line" model="ir.actions.act_window">
+        <field name="name">Penggunaan Per Aplikasi</field>
+        <field name="res_model">screen.time.daily.line</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_screen_time_daily_line_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada data penggunaan per aplikasi.
+            </p>
+            <p>
+                Data rincian aplikasi akan muncul otomatis setelah sinkronisasi dari aplikasi Android.
+            </p>
+        </field>
+    </record>
+</odoo>

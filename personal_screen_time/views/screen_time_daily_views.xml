@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_screen_time_daily_list" model="ir.ui.view">
+        <field name="name">screen.time.daily.list</field>
+        <field name="model">screen.time.daily</field>
+        <field name="arch" type="xml">
+            <list string="Ringkasan Screen Time Harian">
+                <field name="date"/>
+                <field name="total_duration_display"/>
+                <field name="total_hours" sum="Total Jam" optional="hide"/>
+                <field name="unlock_count" sum="Total Buka Kunci"/>
+                <field name="app_count"/>
+                <field name="productive_pct" avg="Rata-rata Produktif (%)"/>
+                <field name="focus_score" widget="badge"
+                       decoration-success="focus_score &gt;= 70"
+                       decoration-warning="focus_score &gt;= 40 and focus_score &lt; 70"
+                       decoration-danger="focus_score &lt; 40"/>
+                <field name="is_complete"/>
+                <field name="device_id"/>
+                <field name="device_name" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_screen_time_daily_form" model="ir.ui.view">
+        <field name="name">screen.time.daily.form</field>
+        <field name="model">screen.time.daily</field>
+        <field name="arch" type="xml">
+            <form string="Ringkasan Screen Time Harian">
+                <header>
+                    <field name="sync_state" widget="statusbar" statusbar_visible="in_progress,complete"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Hari Selesai" bg_color="text-bg-success" invisible="not is_complete"/>
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="oe_title mb-0">
+                            <label for="name" string="Ringkasan Harian"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <div class="d-flex flex-column align-items-end gap-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="text-muted fw-semibold">Focus Score</span>
+                                <field name="focus_score" widget="badge" class="fs-5"
+                                       decoration-success="focus_score &gt;= 70"
+                                       decoration-warning="focus_score &gt;= 40 and focus_score &lt; 70"
+                                       decoration-danger="focus_score &lt; 40"/>
+                            </div>
+                            <div class="small text-muted">
+                                <field name="is_complete" widget="boolean_toggle" readonly="1"/>
+                                <span class="ms-1" invisible="not is_complete">Data Lengkap</span>
+                                <span class="ms-1" invisible="is_complete">Sedang Berjalan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group name="daily_overview" string="Ringkasan Umum">
+                            <field name="date"/>
+                            <field name="device_name"/>
+                            <field name="device_id"/>
+                            <field name="total_duration_display"/>
+                            <field name="total_hours"/>
+                            <field name="unlock_count"/>
+                            <field name="app_count"/>
+                            <field name="is_complete"/>
+                        </group>
+                        <group name="character_breakdown" string="Analisis Karakter (Produktif vs Distraksi)">
+                            <field name="productive_duration_display"/>
+                            <field name="neutral_duration_display"/>
+                            <field name="distraction_duration_display"/>
+                            <field name="productive_pct"/>
+                            <field name="focus_score"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Penggunaan Per Aplikasi" name="app_lines">
+                            <field name="line_ids">
+                                <list string="Rincian Aplikasi" editable="bottom" default_order="foreground_time_ms desc">
+                                    <field name="app_id"/>
+                                    <field name="package_name" optional="show"/>
+                                    <field name="app_name" optional="hide"/>
+                                    <field name="category"/>
+                                    <field name="nature" widget="badge"
+                                           decoration-success="nature == 'productive'"
+                                           decoration-info="nature == 'neutral'"
+                                           decoration-danger="nature == 'distraction'"/>
+                                    <field name="duration_display"/>
+                                    <field name="foreground_minutes" sum="Total Menit"/>
+                                    <field name="foreground_time_ms" optional="hide"/>
+                                    <field name="launch_count" sum="Total Dibuka"/>
+                                    <field name="last_time_used_ms" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Metadata Sinkronisasi" name="sync_metadata">
+                            <group>
+                                <group name="sync_raw_ms" string="Nilai Raw (ms)">
+                                    <field name="total_screen_time_ms"/>
+                                    <field name="productive_ms"/>
+                                    <field name="neutral_ms"/>
+                                    <field name="distraction_ms"/>
+                                </group>
+                                <group name="sync_timestamps" string="Info Perangkat &amp; Timestamp">
+                                    <field name="user_id"/>
+                                    <field name="captured_until_ms"/>
+                                    <field name="android_updated_at_ms"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_screen_time_daily_search" model="ir.ui.view">
+        <field name="name">screen.time.daily.search</field>
+        <field name="model">screen.time.daily</field>
+        <field name="arch" type="xml">
+            <search string="Cari Screen Time Harian">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="device_id"/>
+                <field name="user_id"/>
+                <filter string="Hari Ini" name="filter_today" domain="[('date', '=', 'today')]"/>
+                <filter string="7 Hari Terakhir" name="filter_last_7_days" domain="[('date', '&gt;=', 'today -7d')]"/>
+                <filter string="Bulan Ini" name="filter_this_month" domain="[('date', '&gt;=', '=1d'), ('date', '&lt;', '=1d +1m')]"/>
+                <filter string="Tanggal" name="filter_date" date="date"/>
+                <separator/>
+                <filter string="Produktif Tinggi" name="filter_high_productive" domain="[('productive_pct', '&gt;=', 40.0)]"/>
+                <filter string="Focus Score Tinggi (≥ 70)" name="filter_high_focus" domain="[('focus_score', '&gt;=', 70.0)]"/>
+                <filter string="Hari Selesai" name="filter_complete" domain="[('is_complete', '=', True)]"/>
+                <group>
+                    <filter string="Bulan" name="group_date_month" context="{'group_by': 'date:month'}"/>
+                    <filter string="Minggu" name="group_date_week" context="{'group_by': 'date:week'}"/>
+                    <filter string="Perangkat" name="group_device" context="{'group_by': 'device_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_screen_time_daily_graph" model="ir.ui.view">
+        <field name="name">screen.time.daily.graph</field>
+        <field name="model">screen.time.daily</field>
+        <field name="arch" type="xml">
+            <graph string="Tren Screen Time Harian" type="bar" sample="1">
+                <field name="date" interval="day"/>
+                <field name="total_hours" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_screen_time_daily_pivot" model="ir.ui.view">
+        <field name="name">screen.time.daily.pivot</field>
+        <field name="model">screen.time.daily</field>
+        <field name="arch" type="xml">
+            <pivot string="Analisis Screen Time Harian" sample="1">
+                <field name="date" interval="day" type="row"/>
+                <field name="total_hours" type="measure"/>
+                <field name="productive_ms" type="measure"/>
+                <field name="distraction_ms" type="measure"/>
+                <field name="productive_minutes" type="measure"/>
+                <field name="distraction_minutes" type="measure"/>
+                <field name="focus_score" type="measure"/>
+                <field name="unlock_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_screen_time_daily" model="ir.actions.act_window">
+        <field name="name">Ringkasan Harian</field>
+        <field name="res_model">screen.time.daily</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_screen_time_daily_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada ringkasan screen time harian.
+            </p>
+            <p>
+                Sinkronkan data harian dari aplikasi Android Personal Odoo Anda untuk mulai memantau durasi dan Focus Score.
+            </p>
+        </field>
+    </record>
+</odoo>

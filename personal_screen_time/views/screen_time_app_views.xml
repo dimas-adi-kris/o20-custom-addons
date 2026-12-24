@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View (Editable) -->
+    <record id="view_screen_time_app_list" model="ir.ui.view">
+        <field name="name">screen.time.app.list</field>
+        <field name="model">screen.time.app</field>
+        <field name="arch" type="xml">
+            <list string="Master Aplikasi" editable="bottom"
+                  decoration-success="nature == 'productive'"
+                  decoration-danger="nature == 'distraction'">
+                <field name="name"/>
+                <field name="package_name"/>
+                <field name="category"/>
+                <field name="nature" widget="badge"
+                       decoration-success="nature == 'productive'"
+                       decoration-info="nature == 'neutral'"
+                       decoration-danger="nature == 'distraction'"/>
+                <field name="daily_limit_minutes"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_screen_time_app_form" model="ir.ui.view">
+        <field name="name">screen.time.app.form</field>
+        <field name="model">screen.time.app</field>
+        <field name="arch" type="xml">
+            <form string="Master Aplikasi">
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Nama Aplikasi"/>
+                        <h1>
+                            <field name="name" placeholder="Misal: Notion, WhatsApp, YouTube"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="app_identity">
+                            <field name="package_name" placeholder="com.example.app"/>
+                            <field name="category"/>
+                        </group>
+                        <group name="app_character">
+                            <field name="nature" widget="radio" options="{'horizontal': true}"/>
+                            <field name="daily_limit_minutes"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_screen_time_app_search" model="ir.ui.view">
+        <field name="name">screen.time.app.search</field>
+        <field name="model">screen.time.app</field>
+        <field name="arch" type="xml">
+            <search string="Cari Aplikasi">
+                <field name="name"/>
+                <field name="package_name"/>
+                <field name="category"/>
+                <filter string="Produktif" name="filter_productive" domain="[('nature', '=', 'productive')]"/>
+                <filter string="Netral" name="filter_neutral" domain="[('nature', '=', 'neutral')]"/>
+                <filter string="Distraksi" name="filter_distraction" domain="[('nature', '=', 'distraction')]"/>
+                <separator/>
+                <filter string="Memiliki Batas Harian" name="filter_has_limit" domain="[('daily_limit_minutes', '&gt;', 0)]"/>
+                <separator/>
+                <filter string="Diarsipkan" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Sifat Karakter" name="group_nature" context="{'group_by': 'nature'}"/>
+                    <filter string="Kategori" name="group_category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_screen_time_app" model="ir.actions.act_window">
+        <field name="name">Master Aplikasi</field>
+        <field name="res_model">screen.time.app</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_screen_time_app_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada aplikasi terdaftar.
+            </p>
+            <p>
+                Aplikasi akan otomatis terdaftar saat Android melakukan sinkronisasi screen time,
+                atau Anda dapat menambahkannya secara manual untuk mengatur sifat karakter dan batas harian.
+            </p>
+        </field>
+    </record>
+</odoo>
