@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="ntfy_notification_menu_root"
+              name="ntfy Notifications"
+              parent="base.menu_administration"
+              sequence="80"
+              groups="base.group_system">
+        <menuitem id="ntfy_send_wizard_menu"
+                  name="Send Notification"
+                  action="ntfy_send_wizard_action"
+                  sequence="10"/>
+        <menuitem id="ntfy_log_menu"
+                  name="Notification Logs"
+                  action="ntfy_log_action"
+                  sequence="20"/>
+        <menuitem id="ntfy_config_settings_menu"
+                  name="Settings"
+                  action="ntfy_config_settings_action"
+                  sequence="30"/>
+    </menuitem>
+</odoo>

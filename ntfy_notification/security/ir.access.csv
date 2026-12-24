@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_ntfy_log_system,ntfy Log System,ntfy.log,base.group_system,r,
+access_ntfy_send_wizard_system,ntfy Send Wizard System,ntfy.send.wizard,base.group_system,crud,

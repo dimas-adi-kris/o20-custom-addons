@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ntfy.notification</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="ntfy Notification"
+                     string="ntfy Notification"
+                     name="ntfy_notification"
+                     logo="/ntfy_notification/static/description/icon.png"
+                     groups="base.group_system">
+                    <block title="ntfy Server Configuration" name="ntfy_server_setting_container">
+                        <setting id="ntfy_enabled_setting"
+                                 string="Enable ntfy Push Notifications"
+                                 help="Enable sending push notifications from Odoo to your self-hosted ntfy server.">
+                            <field name="ntfy_enabled"/>
+                        </setting>
+                        <setting id="ntfy_connection_setting"
+                                 string="Connection &amp; Authentication"
+                                 help="Configure the internal ntfy URL, Bearer token for user odoo, and default topic.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="ntfy_base_url" class="col-lg-4 o_light_label"/>
+                                    <field name="ntfy_base_url" placeholder="http://ntfy"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ntfy_token" class="col-lg-4 o_light_label"/>
+                                    <field name="ntfy_token" password="True" placeholder="tk_..."/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ntfy_default_topic" class="col-lg-4 o_light_label"/>
+                                    <field name="ntfy_default_topic" placeholder="personal-odoo"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Test &amp; Delivery Tools" name="ntfy_tools_setting_container">
+                        <setting id="ntfy_test_setting"
+                                 string="Uji Koneksi &amp; Pengiriman"
+                                 help="Kirim notifikasi tes langsung ke server ntfy menggunakan konfigurasi di atas.">
+                            <div class="content-group mt8">
+                                <button name="action_send_test_notification"
+                                        type="object"
+                                        string="Kirim Notifikasi Tes"
+                                        class="btn-primary"
+                                        icon="fa-paper-plane"/>
+                            </div>
+                        </setting>
+                        <setting id="ntfy_shortcuts_setting"
+                                 string="Notifikasi Manual &amp; Riwayat"
+                                 help="Kirim notifikasi manual dengan tag deep-link Android (workout, expense, screen) atau cek log pengiriman.">
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <button name="%(ntfy_notification.ntfy_send_wizard_action)d"
+                                            type="action"
+                                            string="Kirim Notifikasi Manual"
+                                            icon="oi-arrow-right"
+                                            class="btn-link"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="%(ntfy_notification.ntfy_log_action)d"
+                                            type="action"
+                                            string="Lihat Log Pengiriman"
+                                            icon="oi-arrow-right"
+                                            class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ntfy_config_settings_action" model="ir.actions.act_window">
+        <field name="name">ntfy Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'ntfy_notification'}</field>
+    </record>
+</odoo>

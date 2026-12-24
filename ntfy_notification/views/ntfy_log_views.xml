@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ntfy_log_view_list" model="ir.ui.view">
+        <field name="name">ntfy.log.view.list</field>
+        <field name="model">ntfy.log</field>
+        <field name="arch" type="xml">
+            <list string="ntfy Notification Logs" create="0" edit="0" delete="0"
+                  decoration-danger="status == 'failed'">
+                <field name="sent_at"/>
+                <field name="topic"/>
+                <field name="title"/>
+                <field name="priority" widget="badge"
+                       decoration-warning="priority == '4'"
+                       decoration-danger="priority == '5'"
+                       decoration-info="priority in ('1', '2', '3')"/>
+                <field name="tags"/>
+                <field name="http_status"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'sent'"
+                       decoration-danger="status == 'failed'"/>
+                <field name="user_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ntfy_log_view_form" model="ir.ui.view">
+        <field name="name">ntfy.log.view.form</field>
+        <field name="model">ntfy.log</field>
+        <field name="arch" type="xml">
+            <form string="ntfy Notification Log" create="0" edit="0" delete="0">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="sent,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="title"/>
+                        <h1>
+                            <field name="title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Delivery Info">
+                            <field name="sent_at"/>
+                            <field name="topic"/>
+                            <field name="http_status"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Notification Metadata">
+                            <field name="priority"/>
+                            <field name="tags"/>
+                            <field name="click"/>
+                        </group>
+                    </group>
+                    <group string="Message">
+                        <field name="message" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Error Details" invisible="not error_message">
+                        <field name="error_message" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ntfy_log_view_search" model="ir.ui.view">
+        <field name="name">ntfy.log.view.search</field>
+        <field name="model">ntfy.log</field>
+        <field name="arch" type="xml">
+            <search string="Search ntfy Logs">
+                <field name="title"/>
+                <field name="message"/>
+                <field name="topic"/>
+                <field name="tags"/>
+                <field name="error_message"/>
+                <separator/>
+                <filter string="Sent" name="filter_sent" domain="[('status', '=', 'sent')]"/>
+                <filter string="Failed" name="filter_failed" domain="[('status', '=', 'failed')]"/>
+                <separator/>
+                <filter string="Heads-up Priority (4-5)" name="filter_high_priority"
+                        domain="[('priority', 'in', ('4', '5'))]"/>
+                <group>
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                    <filter string="Topic" name="group_by_topic" context="{'group_by': 'topic'}"/>
+                    <filter string="Priority" name="group_by_priority" context="{'group_by': 'priority'}"/>
+                    <filter string="Sent Date" name="group_by_sent_at" context="{'group_by': 'sent_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ntfy_log_action" model="ir.actions.act_window">
+        <field name="name">ntfy Notification Logs</field>
+        <field name="res_model">ntfy.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

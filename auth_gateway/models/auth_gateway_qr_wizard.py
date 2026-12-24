@@ -31,10 +31,13 @@ class AuthGatewayQrWizard(models.TransientModel):
         base_url = base_url.rstrip('/') if base_url else ''
         if request and hasattr(request, 'httprequest') and request.httprequest:
             # Respect reverse proxy or Cloudflare/Tailscale headers
-            req_host = request.httprequest.headers.get('X-Forwarded-Host') or request.httprequest.host
-            req_proto = request.httprequest.headers.get('X-Forwarded-Proto') or request.httprequest.scheme
+            req_host = (request.httprequest.headers.get('X-Forwarded-Host') or request.httprequest.host or '').split(',')[0].strip()
+            req_proto = (request.httprequest.headers.get('X-Forwarded-Proto') or request.httprequest.scheme or 'http').split(',')[0].strip()
             detected_url = f"{req_proto}://{req_host}".rstrip('/')
-            if detected_url and not detected_url.startswith(('http://localhost', 'http://127.0.0.1')):
+            if req_host and not detected_url.startswith(('http://localhost', 'http://127.0.0.1')):
+                # Preserve https from web.base.url if proxy didn't forward X-Forwarded-Proto
+                if base_url.startswith('https://') and detected_url == f"http://{req_host}":
+                    detected_url = base_url
                 base_url = detected_url
 
         server_url = base_url or 'http://localhost:8100'

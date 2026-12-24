@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ntfy_send_wizard_view_form" model="ir.ui.view">
+        <field name="name">ntfy.send.wizard.view.form</field>
+        <field name="model">ntfy.send.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send ntfy Notification">
+                <group>
+                    <group>
+                        <field name="topic" placeholder="personal-odoo"/>
+                        <field name="title" placeholder="Judul notifikasi..."/>
+                        <field name="priority"/>
+                    </group>
+                    <group>
+                        <field name="target_tab"/>
+                        <field name="tags" placeholder="workout, expense, screen"/>
+                        <field name="click" placeholder="https://... atau deep-link"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="message" placeholder="Isi pesan notifikasi..."/>
+                </group>
+                <footer>
+                    <button name="action_send"
+                            type="object"
+                            string="Kirim Notifikasi"
+                            class="btn-primary"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="ntfy_send_wizard_action" model="ir.actions.act_window">
+        <field name="name">Send ntfy Notification</field>
+        <field name="res_model">ntfy.send.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

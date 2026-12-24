@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_actions_server_view_form" model="ir.ui.view">
+        <field name="name">ir.actions.server.view.form.inherit.ntfy.notification</field>
+        <field name="model">ir.actions.server</field>
+        <field name="inherit_id" ref="base.view_server_action_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@name='action_content']" position="inside">
+                <group name="ntfy_notification_config" invisible="state != 'ntfy'">
+                    <group>
+                        <field name="ntfy_topic" placeholder="Default topic from Settings"/>
+                        <field name="ntfy_title" placeholder="e.g. Update on {record.display_name}"/>
+                        <field name="ntfy_priority"/>
+                    </group>
+                    <group>
+                        <field name="ntfy_tags" placeholder="workout, expense, screen"/>
+                        <field name="ntfy_click" placeholder="Optional URL or deep-link"/>
+                    </group>
+                    <field name="ntfy_message"
+                           colspan="2"
+                           required="state == 'ntfy'"
+                           placeholder="Notification message. Supports {record.display_name} placeholders."/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
