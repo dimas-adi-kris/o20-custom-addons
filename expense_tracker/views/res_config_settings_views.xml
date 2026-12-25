@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.expense.tracker</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="85"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Expense Tracker"
+                     string="Expense Tracker"
+                     name="expense_tracker"
+                     logo="/expense_tracker/static/description/icon.png"
+                     groups="base.group_system">
+                    <block title="AI Receipt Scanning (Antigravity)" name="expense_ai_setting_container">
+                        <setting id="expense_ai_enabled_setting"
+                                 string="Aktifkan AI Scan Struk"
+                                 help="Konversi foto struk menjadi transaksi pengeluaran secara otomatis menggunakan Antigravity AI.">
+                            <field name="expense_ai_enabled"/>
+                        </setting>
+                        <setting id="expense_ai_connection_setting"
+                                 string="Koneksi Antigravity"
+                                 help="Pilih HTTP Bridge untuk deployment Docker/VPS atau CLI lokal jika agy tersedia langsung di container/host Odoo.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="expense_ai_mode" class="col-lg-4 o_light_label"/>
+                                    <field name="expense_ai_mode"/>
+                                </div>
+                                <div class="row mt8" invisible="expense_ai_mode != 'http'">
+                                    <label for="expense_ai_bridge_url" class="col-lg-4 o_light_label"/>
+                                    <field name="expense_ai_bridge_url" placeholder="http://172.18.0.1:11435"/>
+                                </div>
+                                <div class="row mt8" invisible="expense_ai_mode != 'http'">
+                                    <label for="expense_ai_bridge_token" class="col-lg-4 o_light_label"/>
+                                    <field name="expense_ai_bridge_token" password="True" placeholder="Opsional Bearer Token"/>
+                                </div>
+                                <div class="row mt8" invisible="expense_ai_mode != 'cli'">
+                                    <label for="expense_ai_cli_path" class="col-lg-4 o_light_label"/>
+                                    <field name="expense_ai_cli_path" placeholder="/home/dev/.local/bin/agy"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="expense_ai_model" class="col-lg-4 o_light_label"/>
+                                    <field name="expense_ai_model" placeholder="gemini-4-hydrogen-low"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="expense_ai_timeout" class="col-lg-4 o_light_label"/>
+                                    <field name="expense_ai_timeout"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="expense_ai_test_setting"
+                                 string="Uji Koneksi Antigravity"
+                                 help="Pastikan Antigravity Bridge atau CLI dapat dijangkau dari Odoo.">
+                            <div class="content-group mt8">
+                                <button name="action_test_expense_ai_connection"
+                                        type="object"
+                                        string="Tes Koneksi AI"
+                                        class="btn-primary"
+                                        icon="fa-plug"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="expense_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Pengaturan Expense AI</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'expense_tracker'}</field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+[Unit]
+Description=Antigravity CLI HTTP Bridge for Odoo Expense Tracker
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dev
+Group=dev
+Environment=HOME=/home/dev
+Environment=AGY_BRIDGE_HOST=172.18.0.1
+Environment=AGY_BRIDGE_PORT=11435
+Environment=AGY_BIN=/home/dev/.local/bin/agy
+Environment=AGY_DEFAULT_MODEL=gemini-4-hydrogen-low
+# Uncomment and set matching token in Odoo Settings -> Expense Tracker:
+# Environment=AGY_BRIDGE_TOKEN=change-me-secret-token
+ExecStart=/usr/bin/python3 /home/dev/agy_bridge.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

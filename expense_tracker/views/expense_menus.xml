@@ -13,9 +13,22 @@
             sequence="10"/>
 
         <menuitem
+            id="menu_expense_receipt_scan"
+            name="Scan Struk (AI)"
+            action="action_expense_receipt_wizard"
+            sequence="15"/>
+
+        <menuitem
             id="menu_expense_category"
             name="Kategori"
             action="action_expense_category"
             sequence="20"/>
+
+        <menuitem
+            id="menu_expense_config"
+            name="Pengaturan AI"
+            action="expense_config_settings_action"
+            groups="base.group_system"
+            sequence="90"/>
     </menuitem>
 </odoo>

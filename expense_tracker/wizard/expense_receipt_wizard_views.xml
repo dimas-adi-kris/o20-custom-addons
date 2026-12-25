@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_expense_receipt_wizard_form" model="ir.ui.view">
+        <field name="name">expense.receipt.wizard.form</field>
+        <field name="model">expense.receipt.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Scan Foto Struk (AI)">
+                <field name="state" invisible="1"/>
+                <field name="receipt_filename" invisible="1"/>
+                <group invisible="state != 'upload'">
+                    <div class="alert alert-info" role="alert" colspan="2">
+                        Upload foto struk atau bukti pembayaran. Antigravity AI akan membaca nominal, tanggal, kategori, dan deskripsi secara otomatis.
+                    </div>
+                    <field name="receipt_image" widget="image" options="{'preview_image': 'receipt_image'}" filename="receipt_filename"/>
+                </group>
+                <div invisible="state != 'review'">
+                    <group>
+                        <group string="Hasil Analisis AI">
+                            <field name="name" required="state == 'review'" placeholder="Misal: Warung Padang Sederhana"/>
+                            <field name="amount" required="state == 'review'"/>
+                            <field name="date" required="state == 'review'"/>
+                            <field name="category_id" required="state == 'review'"/>
+                            <field name="payment_method" required="state == 'review'"/>
+                            <field name="notes" placeholder="Rincian item / catatan tambahan..."/>
+                        </group>
+                        <group string="Foto Struk">
+                            <field name="receipt_image" widget="image" nolabel="1" readonly="1"/>
+                        </group>
+                    </group>
+                </div>
+                <footer>
+                    <button name="action_analyze_receipt"
+                            type="object"
+                            string="Analisis dengan AI"
+                            class="btn-primary"
+                            icon="fa-magic"
+                            invisible="state != 'upload'"/>
+                    <button name="action_create_expense"
+                            type="object"
+                            string="Simpan Pengeluaran"
+                            class="btn-primary"
+                            icon="fa-check"
+                            invisible="state != 'review'"/>
+                    <button name="action_back_to_upload"
+                            type="object"
+                            string="Ganti Foto"
+                            class="btn-secondary"
+                            invisible="state != 'review'"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_expense_receipt_wizard" model="ir.actions.act_window">
+        <field name="name">Scan Foto Struk (AI)</field>
+        <field name="res_model">expense.receipt.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

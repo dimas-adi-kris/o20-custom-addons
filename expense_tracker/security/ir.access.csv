@@ -3,3 +3,5 @@ access_expense_category_user,Expense Category User,expense.category,base.group_u
 access_expense_category_admin,Expense Category Admin,expense.category,base.group_system,crud,
 access_expense_record_user,Expense Record User,expense.record,base.group_user,crud,"[('user_id', '=', user.id)]"
 access_expense_record_admin,Expense Record Admin,expense.record,base.group_system,crud,
+access_expense_receipt_wizard_user,Expense Receipt Wizard User,expense.receipt.wizard,base.group_user,crud,
+access_expense_receipt_wizard_admin,Expense Receipt Wizard Admin,expense.receipt.wizard,base.group_system,crud,
